@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lineup: streamer sponsorship intake</title>
+<title>Lineup: find streamers who fit your brand</title>
+<meta name="description" content="Planning a streamer sponsorship? Answer six short steps and get a list of streamers who fit your brand, budget, and audience.">
+<meta property="og:title" content="Lineup: find streamers who fit your brand">
+<meta property="og:description" content="Answer six short steps about your company and campaign. We email you a list of compatible streamers.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
 :root{--bg:#EDEFF7;--surface:#FFFFFF;--ink:#14162B;--muted:#5A5E7A;--line:#14162B;--accent:#5B3DF5;--accent-ink:#FFFFFF;--soft:#E1E0FB;--good:#12A06A;--warn:#D9482B;--shadow:#14162B;
@@ -70,6 +73,39 @@ a.btn{display:inline-block;text-decoration:none}
 .panel ol{margin:14px 0 0;padding-left:20px}
 #dout{margin-top:24px}
 .bigcode{font:800 clamp(26px,6vw,40px) ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;margin:8px 0 12px;word-break:break-all}
+.land h1{font-size:clamp(38px,7.5vw,68px);font-weight:800;max-width:14ch}
+.eyebrow{font:700 13px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.land .lead{font-size:19px;color:var(--muted);max-width:52ch;margin:20px 0 26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.small{font-size:14px;color:var(--muted)}
+.sec{margin-top:60px}
+.sec>h2{font-size:clamp(26px,4.5vw,36px);font-weight:800;margin-bottom:6px}
+.sec>p.sub2{color:var(--muted);margin:0 0 22px;max-width:56ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px}
+.stp{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:16px;box-shadow:4px 4px 0 var(--shadow)}
+.stp .n{font:800 13px ui-monospace,Menlo,monospace;color:var(--muted)}
+.stp h3{font-size:19px;margin:4px 0 12px}
+.stp p{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.mock{background:var(--bg);border:1px solid var(--soft);border-radius:10px;padding:12px;min-height:132px;font-size:13px}
+.mc{display:inline-block;border:1.5px solid var(--line);border-radius:99px;padding:3px 10px;margin:0 6px 6px 0;font-size:12px}
+.mc.on{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.ms{height:6px;background:var(--soft);border-radius:3px;position:relative;margin:14px 0 8px}
+.ms i{position:absolute;left:0;top:0;height:100%;width:55%;background:var(--accent);border-radius:3px}
+.ms b{position:absolute;left:55%;top:-6px;width:18px;height:18px;border-radius:50%;background:var(--accent);border:2px solid var(--line);transform:translateX(-50%)}
+.mk{font:800 16px ui-monospace,Menlo,monospace;letter-spacing:.03em;word-break:break-all;margin:6px 0 10px}
+.mb{display:inline-block;background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--line);border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700}
+.mr{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--soft);padding:6px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.box{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:20px 22px}
+.box h3{font-size:21px;margin-bottom:14px}
+.box ul{list-style:none;margin:0;padding:0}
+.box li{padding-left:28px;position:relative;margin-bottom:10px}
+.box li::before{position:absolute;left:0;top:0;font-weight:800}
+.yes li::before{content:"\2713";color:var(--good)}
+.no li::before{content:"\2715";color:var(--warn)}
+.land .panel{margin:0}
+.land .panel dl{margin:0}
+.land footer{margin-top:44px}
 @media(max-width:520px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -80,6 +116,7 @@ a.btn{display:inline-block;text-decoration:none}
   <main id="app" aria-live="polite"></main>
 </div>
 <script>
+const OFFER={price:"",timing:""}; // Optional: fill in, for example price:"Free during the beta", timing:"We reply within 3 business days"
 const TEAM_EMAIL=""; // Put your team's email here to show an Open email button on the final screen
 const SIZES=[0,500,1000,2500,5000,10000,25000,50000];
 const AL="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -177,15 +214,54 @@ function validate(){
   return errs;
 }
 
+function landing(){
+  const rows=[["Scope","One questionnaire. One list of compatible streamers, sent to your email."]];
+  if(OFFER.timing)rows.push(["Timing",OFFER.timing]);
+  if(OFFER.price)rows.push(["Price",OFFER.price]);
+  rows.push(["Limit","We suggest streamers. We do not guarantee that a streamer accepts, or any views, sales, or sign-ups."]);
+  rows.push(["Next action","Start the questionnaire, then email us your message."]);
+  const cta=`<div class="cta"><button class="btn" data-act="start">Start the questionnaire</button><button class="btn alt" data-act="share">Share this page</button><span class="toast sharemsg" role="status"></span></div>`;
+  return `<section class="land"><div class="eyebrow">Beta · Streamer sponsorship matching</div>
+  <h1>Find streamers who fit your brand.</h1>
+  <p class="lead">Planning a sponsorship? Tell us about your company, budget, and audience once. We compare your answers with streamers and email you a list of the ones who fit.</p>
+  ${cta}<p class="small" style="margin-top:12px">Six short steps, about five minutes.</p>
+
+  <div class="sec"><h2>See how it works</h2><p class="sub2">Answer, get a code, receive your list.</p>
+  <div class="steps">
+   <div class="stp"><div class="n">01 · ANSWER</div><h3>Tell us what you need</h3><div class="mock" aria-hidden="true"><div class="small" style="margin-bottom:6px">Preferred platform</div><span class="mc on">Twitch</span><span class="mc">YouTube</span><span class="mc on">Kick</span><div class="small" style="margin-top:8px">Budget: up to $5,000</div><div class="ms"><i></i><b></b></div></div><p>Pick your goal, budget, audience, and deal-breakers.</p></div>
+   <div class="stp"><div class="n">02 · CODE</div><h3>Get a short code</h3><div class="mock" aria-hidden="true"><div class="small">Your response code</div><div class="mk">8F34D-K2M9Q-7XT4A-HB</div><span class="mb">Copy email message</span></div><p>The code saves your choices. Copy the message and email it to us.</p></div>
+   <div class="stp"><div class="n">03 · RESULT</div><h3>Receive your list</h3><div class="mock" aria-hidden="true"><div class="small">Email: Streamers for your campaign</div><div class="mr"><span>Streamer A · Twitch</span><span>Fits budget</span></div><div class="mr"><span>Streamer B · YouTube</span><span>Fits region</span></div><div class="mr"><span>Streamer C · Kick</span><span>Fits audience</span></div></div><p>We email streamers who match your answers.</p></div>
+  </div><p class="small" style="margin-top:12px">Illustrative interface. Streamer names are placeholders.</p></div>
+
+  <div class="sec"><h2>What this beta does, and does not do</h2><p class="sub2">So you know what to expect before you start.</p>
+  <div class="two"><div class="box yes"><h3>What works today</h3><ul>
+   <li>Six short steps cover your industry, goal, budget, audience, location, language, platform, values, and deal-breakers.</li>
+   <li>A short response code saves your multiple-choice answers.</li>
+   <li>We compare your answers with streamers and email you the ones who fit.</li>
+   <li>We leave out streamers that match something you said you would refuse.</li></ul></div>
+  <div class="box no"><h3>What it does not do yet</h3><ul>
+   <li>It does not show streamer matches on screen. Your list arrives by email.</li>
+   <li>It does not send your answers automatically. You email us the message.</li>
+   <li>It does not contact streamers for you or sign any deal.</li>
+   <li>It does not guarantee views, sales, or that a streamer accepts.</li>
+   <li>It does not handle payment or contracts.</li></ul></div></div></div>
+
+  <div class="sec"><h2>The offer</h2><p class="sub2">Scope, limits, and your next step.</p>
+  <div class="panel"><dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl></div></div>
+
+  <footer class="sec" style="margin-top:44px"><h2>Ready to try it?</h2><p class="sub2">It takes about five minutes. Know another company looking for streamers? Send them this page.</p>${cta}</footer></section>`;
+}
+async function share(){
+  const url=location.href.split("#")[0],data={title:"Lineup: find streamers who fit your brand",text:"Answer six short steps and get a list of streamers who fit your brand.",url};
+  const say=m=>document.querySelectorAll(".sharemsg").forEach(e=>e.textContent=m);
+  try{if(navigator.share){await navigator.share(data);return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(url);say("Link copied.")}catch(e){say("Copy this link: "+url)}
+}
 function render(){
   const app=$("app");$("reset").hidden=S.step===0;
   if(location.hash==="#decode"){$("reset").hidden=true;app.innerHTML=`<section class="q"><h2>Read a response code</h2><p class="hint">Paste the email message from a company, or just the code, to see their answers.</p><div class="field"><label class="lab" for="dcode">Response code</label><textarea id="dcode" class="codebox" rows="6"></textarea></div><div class="nav"><button class="btn" data-act="decode">Show answers</button><button class="ghost" data-act="exit">Back to the questionnaire</button></div><div id="dout"></div></section>`;return}
   const n=STEPS.length;
-  if(S.step===0){
-    app.innerHTML=`<section class="hero"><h1>Tell us what you want from a streamer.</h1>
-    <p>Answer a few questions about your company, campaign, and audience. We will review them and email you a list of streamers who fit.</p>
-    <button class="btn" data-act="start">Start the questionnaire</button></section>`;return;
-  }
+  if(S.step===0){app.innerHTML=landing();return}
   if(S.step>n){
     const em=esc(S.v.email.trim()),co=esc(S.v.company.trim()),code=enc(S.v),msg=emailText(),mail=TEAM_EMAIL?"mailto:"+TEAM_EMAIL+"?subject="+encodeURIComponent("Lineup response code")+"&body="+encodeURIComponent(msg):"";
     app.innerHTML=`<section class="thanks"><h2>Thanks for replying${co?", "+co:""}.</h2>
@@ -222,6 +298,7 @@ $("app").addEventListener("click",e=>{
     if(errs.length){S.err=errs;render();window.scrollTo({top:0});return}
     go(S.step+1);
   }
+  else if(act==="share"){share()}
   else if(act==="copycode"){const t=$("toast2"),c=$("code");c.focus();c.select();try{navigator.clipboard.writeText(c.value).then(()=>t.textContent="Code copied.",()=>t.textContent="Code selected. Press Ctrl+C or Cmd+C to copy it.")}catch(x){t.textContent="Code selected. Press Ctrl+C or Cmd+C to copy it."}}
   else if(act==="decode"){const o=decodeMsg($("dcode").value);let rows=null;try{rows=o?answersFrom(o):null}catch(x){}$("dout").innerHTML=rows&&rows.length?`<div class="panel"><h3>Answers</h3><dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl></div>`:`<div class="err" role="alert">That code could not be read. Check the code for typos. It looks like 8F34D-K2M9Q-7XT4A-HB6.</div>`}
   else if(act==="exit"){location.hash=""}
