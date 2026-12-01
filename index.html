@@ -241,6 +241,10 @@ input[type=range]{accent-color:var(--ink)}
 .grad{display:inline-block;line-height:1;padding:.04em .1em;margin-top:.06em}
 .ovx{display:block;float:none;margin:0 0 22px auto;position:sticky;top:0}
 .ovp{overflow-x:hidden}
+
+.mailp{margin:28px 0}
+.mailrow{display:flex;gap:12px;flex-wrap:wrap}
+.mailrow input{flex:1;min-width:220px}
 </style>
 </head>
 <body>
@@ -546,6 +550,10 @@ function render(){
     app.innerHTML=`<section class="thanks"><h2>Your top 3 streamers</h2>
     <p class="lead">Thanks for replying${co?", "+co:""}. These are your best matches from our streamer pool, ranked by how well each fits your answers.</p>
     ${matchesHTML(res)}
+    <div class="panel mailp"><h3>Email me my results</h3><p class="sub" style="margin:0 0 12px">Enter your email and we open a ready-to-send message with your top three, addressed to you.</p>
+    <div class="mailrow"><input type="email" id="mailto" placeholder="you@company.com" autocomplete="email" inputmode="email" aria-label="Your email address"><button class="btn" data-act="mailme">Email my results</button></div>
+    <p class="toast" id="mailmsg" role="status" style="margin:10px 0 0"></p>
+    <textarea id="mailtxt" class="codebox" readonly rows="8" hidden aria-label="Your results as text"></textarea></div>
     <details><summary>Review your answers</summary><dl>${answers().map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl></details>
     <div class="nav"><button class="btn" data-act="copy">Copy shortlist</button><button class="btn alt" data-act="edit">Change answers</button><span class="toast" id="toast" role="status"></span></div></section>`;return;
   }
@@ -579,6 +587,15 @@ $("app").addEventListener("click",e=>{
   else if(act==="share"){share()}
   else if(act==="panel"){const o=$("ov-"+b.dataset.p);if(o){o.hidden=false;const x=o.querySelector(".ovx");if(x)x.focus();document.body.style.overflow="hidden"}}
   else if(act==="close"){document.querySelectorAll(".ov").forEach(o=>o.hidden=true);document.body.style.overflow=""}
+  else if(act==="mailme"){
+    const em=($("mailto").value||"").trim(),m=$("mailmsg"),ta=$("mailtxt");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.style.color="var(--warn)";m.textContent="Enter a valid email address, like you@company.com.";return}
+    const co=(S.v.company||"").trim()||"your brand",res=recommend(S.v);
+    const body="Your top 3 streamer matches for "+co+"\n\n"+res.map((x,i)=>(i+1)+". "+x.s.name+" ("+x.s.plat.join(", ")+")\n   Score: "+x.r.total+"/100, "+x.r.level+"\n   "+x.s.blurb+(x.why.length?"\n   Why it fits: "+x.why.join(" "):"")+(x.failed.length?"\n   Near match. Does not meet: "+x.failed.join(", ")+".":"")).join("\n\n")+"\n\nScores follow the published rules: six essential checks, then a 100-point compatibility score.";
+    ta.value=body;ta.hidden=false;
+    const a=document.createElement("a");a.href="mailto:"+encodeURIComponent(em).replace("%40","@")+"?subject="+encodeURIComponent("Your top 3 streamer matches")+"&body="+encodeURIComponent(body);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+    m.style.color="var(--good)";m.textContent="Your email app should open with the message ready to send. If nothing opens, copy the text below and paste it into an email.";
+  }
   else if(act==="copy"){
     const txt="Lineup shortlist for "+(S.v.company.trim()||"our brand")+"\n"+recommend(S.v).map((x,i)=>(i+1)+". "+x.s.name+" ("+x.s.plat.join(", ")+"): "+x.r.total+"/100, "+x.r.level).join("\n"),t=$("toast");
     try{navigator.clipboard.writeText(txt).then(()=>t.textContent="Copied.",()=>t.textContent="Copy failed. Select the text and copy it instead.")}catch(x){t.textContent="Copy failed. Select the text and copy it instead."}
