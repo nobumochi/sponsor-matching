@@ -242,9 +242,10 @@ input[type=range]{accent-color:var(--ink)}
 .ovx{display:block;float:none;margin:0 0 22px auto;position:sticky;top:0}
 .ovp{overflow-x:hidden}
 
-.mailp{margin:28px 0}
-.mailrow{display:flex;gap:12px;flex-wrap:wrap}
-.mailrow input{flex:1;min-width:220px}
+
+.linkp{margin:28px 0}
+.linkrow{display:flex;gap:12px;flex-wrap:wrap}
+.linkrow input{flex:1;min-width:220px;font-family:"IBM Plex Mono",monospace;font-size:13px}
 </style>
 </head>
 <body>
@@ -546,14 +547,13 @@ function render(){
   const n=STEPS.length;
   if(S.step===0){app.innerHTML=landing();return}
   if(S.step>n){
-    const co=esc((S.v.company||"").trim()),res=recommend(S.v);
+    const co=esc((S.v.company||"").trim()),res=recommend(S.v);setHash("#r="+shareLink().split("#r=")[1]);
     app.innerHTML=`<section class="thanks"><h2>Your top 3 streamers</h2>
     <p class="lead">Thanks for replying${co?", "+co:""}. These are your best matches from our streamer pool, ranked by how well each fits your answers.</p>
     ${matchesHTML(res)}
-    <div class="panel mailp"><h3>Email me my results</h3><p class="sub" style="margin:0 0 12px">Enter your email and we open a ready-to-send message with your top three, addressed to you.</p>
-    <div class="mailrow"><input type="email" id="mailto" placeholder="you@company.com" autocomplete="email" inputmode="email" aria-label="Your email address"><button class="btn" data-act="mailme">Email my results</button></div>
-    <p class="toast" id="mailmsg" role="status" style="margin:10px 0 0"></p>
-    <textarea id="mailtxt" class="codebox" readonly rows="8" hidden aria-label="Your results as text"></textarea></div>
+    <div class="panel linkp"><h3>Save your results</h3><p class="sub" style="margin:0 0 12px">This link reopens your top three any time. Bookmark it or send it to a colleague. Anyone with the link can see your answers.</p>
+    <div class="linkrow"><input type="text" id="reslink" readonly value="${esc(shareLink())}" aria-label="Link to your results"><button class="btn" data-act="copylink">Copy link</button></div>
+    <p class="toast" id="linkmsg" role="status" style="margin:10px 0 0"></p></div>
     <details><summary>Review your answers</summary><dl>${answers().map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl></details>
     <div class="nav"><button class="btn" data-act="copy">Copy shortlist</button><button class="btn alt" data-act="edit">Change answers</button><span class="toast" id="toast" role="status"></span></div></section>`;return;
   }
@@ -565,7 +565,30 @@ function render(){
   ${st.f.map(fieldHTML).join("")}
   <div class="nav"><button class="ghost" data-act="back">Back</button><button class="btn" data-act="next">${S.step===n?"See my matches":"Continue"}</button></div></section>`;
 }
-function go(n){document.body.style.overflow="";S.step=n;S.err=[];render();window.scrollTo({top:0})}
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,"+").replace(/_/g,"/")))));
+function shareLink(){const o={};STEPS.forEach(st=>st.f.forEach(f=>{
+  if(f.type==="age"){o.ageMin=S.v.ageMin;o.ageMax=S.v.ageMax}
+  else if(f.type==="slider")o[f.k]=S.v[f.k];
+  else if(f.type==="multi"){if(S.v[f.k].length)o[f.k]=S.v[f.k]}
+  else{const t=(S.v[f.k]||"").trim();if(t)o[f.k]=t}}));
+  return location.href.split("#")[0]+"#r="+b64e(o)}
+function loadFromHash(){
+  const m=(location.hash||"").match(/^#r=([A-Za-z0-9_-]+)$/);if(!m)return false;
+  let o;try{o=b64d(m[1])}catch(e){return false}
+  if(!o||typeof o!=="object")return false;
+  const v={ageMin:18,ageMax:34,budget:3,size:0,consent:false};let ok=true;
+  STEPS.forEach(st=>st.f.forEach(f=>{
+    const x=o[f.k];
+    if(f.type==="age"){const a=+o.ageMin,b=+o.ageMax;if(Number.isInteger(a)&&Number.isInteger(b)&&a>=13&&b<=65&&a<=b){v.ageMin=a;v.ageMax=b}else ok=false}
+    else if(f.type==="slider"){if(Number.isInteger(x)&&x>=0&&x<f.arr.length)v[f.k]=x;else ok=false}
+    else if(f.type==="multi"){const a=Array.isArray(x)?x.filter(y=>f.o.includes(y)):[];v[f.k]=a;if(f.req&&!a.length)ok=false}
+    else if(f.type==="single"){if(typeof x==="string"&&f.o.includes(x))v[f.k]=x;else{v[f.k]="";if(f.req)ok=false}}
+    else{v[f.k]=typeof x==="string"?x.slice(0,600):"";if(f.req&&!v[f.k].trim())ok=false}}));
+  if(!ok)return false;
+  Object.assign(S.v,v);S.step=STEPS.length+1;return true}
+function setHash(h){try{history.replaceState(null,"",location.href.split("#")[0]+h)}catch(e){}}
+function go(n){document.body.style.overflow="";S.step=n;if(n<=STEPS.length)setHash("");S.err=[];render();window.scrollTo({top:0})}
 
 $("app").addEventListener("click",e=>{
   const c=e.target.closest(".chip");
@@ -587,15 +610,7 @@ $("app").addEventListener("click",e=>{
   else if(act==="share"){share()}
   else if(act==="panel"){const o=$("ov-"+b.dataset.p);if(o){o.hidden=false;const x=o.querySelector(".ovx");if(x)x.focus();document.body.style.overflow="hidden"}}
   else if(act==="close"){document.querySelectorAll(".ov").forEach(o=>o.hidden=true);document.body.style.overflow=""}
-  else if(act==="mailme"){
-    const em=($("mailto").value||"").trim(),m=$("mailmsg"),ta=$("mailtxt");
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.style.color="var(--warn)";m.textContent="Enter a valid email address, like you@company.com.";return}
-    const co=(S.v.company||"").trim()||"your brand",res=recommend(S.v);
-    const body="Your top 3 streamer matches for "+co+"\n\n"+res.map((x,i)=>(i+1)+". "+x.s.name+" ("+x.s.plat.join(", ")+")\n   Score: "+x.r.total+"/100, "+x.r.level+"\n   "+x.s.blurb+(x.why.length?"\n   Why it fits: "+x.why.join(" "):"")+(x.failed.length?"\n   Near match. Does not meet: "+x.failed.join(", ")+".":"")).join("\n\n")+"\n\nScores follow the published rules: six essential checks, then a 100-point compatibility score.";
-    ta.value=body;ta.hidden=false;
-    const a=document.createElement("a");a.href="mailto:"+encodeURIComponent(em).replace("%40","@")+"?subject="+encodeURIComponent("Your top 3 streamer matches")+"&body="+encodeURIComponent(body);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
-    m.style.color="var(--good)";m.textContent="Your email app should open with the message ready to send. If nothing opens, copy the text below and paste it into an email.";
-  }
+  else if(act==="copylink"){const i=$("reslink"),t=$("linkmsg");i.focus();i.select();try{navigator.clipboard.writeText(i.value).then(()=>t.textContent="Link copied.",()=>t.textContent="Link selected. Press Ctrl+C or Cmd+C to copy it.")}catch(x){t.textContent="Link selected. Press Ctrl+C or Cmd+C to copy it."}}
   else if(act==="copy"){
     const txt="Lineup shortlist for "+(S.v.company.trim()||"our brand")+"\n"+recommend(S.v).map((x,i)=>(i+1)+". "+x.s.name+" ("+x.s.plat.join(", ")+"): "+x.r.total+"/100, "+x.r.level).join("\n"),t=$("toast");
     try{navigator.clipboard.writeText(txt).then(()=>t.textContent="Copied.",()=>t.textContent="Copy failed. Select the text and copy it instead.")}catch(x){t.textContent="Copy failed. Select the text and copy it instead."}
@@ -619,6 +634,8 @@ $("reset").addEventListener("click",()=>{
   Object.keys(S.v).forEach(k=>{S.v[k]=Array.isArray(S.v[k])?[]:typeof S.v[k]==="string"?"":S.v[k]});
   Object.assign(S.v,{ageMin:18,ageMax:34,budget:3,size:0,consent:false});go(0);
 });
+window.addEventListener("hashchange",()=>{if(loadFromHash())render()});
+loadFromHash();
 render();
 </script>
 </body>
