@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lineup: find streamers who fit your brand</title>
-<meta name="description" content="Planning a streamer sponsorship? Answer six short steps and get a list of streamers who fit your brand, budget, and audience.">
+<meta name="description" content="Planning a streamer sponsorship? Answer five short steps and see your top three streamer matches.">
 <meta property="og:title" content="Lineup: find streamers who fit your brand">
-<meta property="og:description" content="Answer six short steps about your company and campaign. We email you a list of compatible streamers.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<meta property="og:description" content="Answer five short steps about your company and campaign. See your top three streamer matches right away.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#EDEFF7;--surface:#FFFFFF;--ink:#14162B;--muted:#5A5E7A;--line:#14162B;--accent:#5B3DF5;--accent-ink:#FFFFFF;--soft:#E1E0FB;--good:#12A06A;--warn:#D9482B;--shadow:#14162B;
+:root{--bg:#E8E8E4;--surface:#F7F7F4;--ink:#0A0A0A;--muted:#55554F;--line:#0A0A0A;--accent:#1F3BFF;--accent-ink:#FFFFFF;--soft:#D5D5CF;--good:#0B7A3E;--warn:#E5380B;--shadow:#0A0A0A;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1020;--surface:#191B33;--ink:#EEF0FF;--muted:#9FA3C4;--line:#EEF0FF;--accent:#8C78FF;--accent-ink:#0F1020;--soft:#2A2C52;--good:#3CD493;--warn:#FF7A5C;--shadow:#8C78FF;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0F1020;--surface:#191B33;--ink:#EEF0FF;--muted:#9FA3C4;--line:#EEF0FF;--accent:#8C78FF;--accent-ink:#0F1020;--soft:#2A2C52;--good:#3CD493;--warn:#FF7A5C;--shadow:#8C78FF;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0B0B;--surface:#151515;--ink:#F1F1EC;--muted:#A3A39B;--line:#F1F1EC;--accent:#6B80FF;--accent-ink:#0B0B0B;--soft:#262626;--good:#3CD493;--warn:#FF6A45;--shadow:#F1F1EC;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B0B0B;--surface:#151515;--ink:#F1F1EC;--muted:#A3A39B;--line:#F1F1EC;--accent:#6B80FF;--accent-ink:#0B0B0B;--soft:#262626;--good:#3CD493;--warn:#FF6A45;--shadow:#F1F1EC;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "DM Sans",system-ui,sans-serif}
-h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Archivo",system-ui,sans-serif}
+h1,h2,h3{font-family:"Archivo","Archivo",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
 .wrap{max-width:780px;margin:0 auto;padding:20px 20px 64px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}
-.brand{font:800 22px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.brand{font:800 22px "Archivo",sans-serif;letter-spacing:-.03em}
 .brand i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--warn);margin-right:8px;vertical-align:1px}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -48,7 +48,7 @@ textarea{min-height:96px;resize:vertical}
 .chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);box-shadow:3px 3px 0 var(--shadow);font-weight:700}
 .slide{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .slide input[type=range]{flex:1;min-width:200px;accent-color:var(--accent);height:28px}
-output{font:700 18px "Bricolage Grotesque",sans-serif;min-width:150px}
+output{font:700 18px "Archivo",sans-serif;min-width:150px}
 .age2{display:grid;gap:6px}
 .age2 .slide span{width:38px;font-size:14px;color:var(--muted)}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
@@ -74,7 +74,7 @@ a.btn{display:inline-block;text-decoration:none}
 #dout{margin-top:24px}
 .bigcode{font:800 clamp(26px,6vw,40px) ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;margin:8px 0 12px;word-break:break-all}
 .land h1{font-size:clamp(38px,7.5vw,68px);font-weight:800;max-width:14ch}
-.eyebrow{font:700 13px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.eyebrow{font:700 13px "Archivo",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
 .land .lead{font-size:19px;color:var(--muted);max-width:52ch;margin:20px 0 26px}
 .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .small{font-size:14px;color:var(--muted)}
@@ -106,8 +106,135 @@ a.btn{display:inline-block;text-decoration:none}
 .land .panel{margin:0}
 .land .panel dl{margin:0}
 .land footer{margin-top:44px}
+.mcard{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:22px;margin:0 0 22px;box-shadow:6px 6px 0 var(--shadow)}
+.mh{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 20px "Archivo",sans-serif;color:#fff;flex:none;border:2px solid var(--line)}
+.mh h3{font-size:26px;font-weight:800}
+.plat{color:var(--muted);font-size:14px}
+.pct{margin-left:auto;text-align:right;font:800 38px "Archivo",sans-serif;color:var(--good);line-height:1}
+.pct small{display:block;font:500 13px "Archivo",sans-serif;color:var(--muted);margin-top:4px}
+.mstats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0;padding:12px 0;border-top:1px solid var(--soft);border-bottom:1px solid var(--soft)}
+.mstats b{display:block;font:700 19px "Archivo",sans-serif}
+.mstats span{font-size:13px;color:var(--muted)}
+.mcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.mcols h4{margin:0 0 8px;font-size:15px}
+.mcols ul{margin:0;padding-left:18px}
+.mcols li{margin-bottom:6px}
+.mrow{display:grid;grid-template-columns:130px 1fr 52px;gap:10px;align-items:center;font-size:14px;margin-bottom:6px}
+.track{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--accent)}
+.mrow em{font-style:normal;color:var(--muted);text-align:right}
+.near{color:var(--warn);font-weight:500;margin:10px 0 0}
+.okl{color:var(--good);font-weight:500;margin:10px 0 0}
+.brow{display:grid;grid-template-columns:minmax(150px,1.3fr) 1fr 56px;gap:10px;align-items:center;font-size:14px;margin-bottom:8px}
+.brow small{display:block;color:var(--muted);font-size:12px}
+.brow em{font-style:normal;color:var(--muted);text-align:right}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:18px}
+.rbox{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:18px 20px}
+.rbox h3{font-size:19px;margin-bottom:10px}
+.rt{width:100%;border-collapse:collapse;font-size:14px}
+.rt th{text-align:left;color:var(--muted);font-weight:500;padding:4px 8px 4px 0}
+.rt td{padding:6px 8px 6px 0;border-top:1px solid var(--soft);vertical-align:top}
+.rt td:nth-child(2){font-weight:700;white-space:nowrap}
+.steph{font:700 13px ui-monospace,Menlo,monospace;color:var(--muted);margin:30px 0 4px}
+body.is-land .top{display:none}
+body.is-land .wrap{max-width:1240px;padding:16px 16px 40px}
+.hero2{position:relative;overflow:hidden;border:2px solid var(--line);border-radius:28px;background:radial-gradient(900px 500px at 85% 15%,var(--soft),transparent 60%),var(--surface);box-shadow:8px 8px 0 var(--shadow);min-height:min(86vh,760px);display:flex;flex-direction:column}
+.nav2{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;gap:12px;flex-wrap:wrap}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px}
+.pill:hover{background:var(--soft)}
+.pill.solid{background:var(--accent);color:var(--accent-ink)}
+.hgrid{flex:1;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;padding:8px 28px 24px}
+.hl h1{font-size:clamp(42px,6.4vw,86px);font-weight:800;max-width:11ch;line-height:.98}
+.grad{background:linear-gradient(100deg,var(--accent),var(--warn));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl .lead{font-size:19px;color:var(--muted);max-width:40ch;margin:20px 0 26px}
+.hr{position:relative;min-height:380px}
+.blob{position:absolute;inset:6% 4% 6% 10%;border-radius:46% 54% 40% 60%/55% 40% 60% 45%;background:linear-gradient(135deg,var(--accent),var(--warn));opacity:.9}
+.tag{position:absolute;right:6%;top:2%;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font:700 12px "Archivo",sans-serif;letter-spacing:.06em;text-transform:uppercase;z-index:3}
+.hc{position:absolute;display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:12px 16px;min-width:290px;box-shadow:5px 5px 0 var(--shadow);animation:flt 6s ease-in-out infinite}
+.hc0{left:2%;top:14%;transform:rotate(-4deg)}
+.hc1{right:0;top:41%;transform:rotate(3deg);animation-delay:-2s}
+.hc2{left:8%;bottom:6%;transform:rotate(-2deg);animation-delay:-4s}
+.hct b{display:block;font:700 16px "Archivo",sans-serif}
+.hct span{font-size:13px;color:var(--muted)}
+.hcs{margin-left:auto;font:800 28px "Archivo",sans-serif;color:var(--good);line-height:1}
+.hcs small{font-size:12px;color:var(--muted);font-weight:500}
+@keyframes flt{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--line);background:var(--soft)}
+.strip div{padding:16px 24px;display:flex;gap:14px;align-items:center;border-left:2px solid var(--line)}
+.strip div:first-child{border-left:0}
+.strip b{font:800 22px "Archivo",sans-serif;color:var(--accent)}
+.strip span{font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(10,10,30,.55);z-index:50;display:grid;place-items:center;padding:16px}
+.ov[hidden]{display:none}
+.ovp{position:relative;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:20px;max-width:900px;width:100%;max-height:90vh;overflow:auto;padding:30px 28px;box-shadow:8px 8px 0 var(--shadow)}
+.ovx{position:sticky;float:right;top:0;background:var(--surface);border:2px solid var(--line);border-radius:50%;width:40px;height:40px;font-size:24px;line-height:1;z-index:2}
+.qk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.qk div{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.qk b{display:block;font:800 26px "Archivo",sans-serif;color:var(--accent)}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.hr{min-height:340px}.hc{min-width:0;width:78%}.strip{grid-template-columns:1fr}.strip div{border-left:0;border-top:2px solid var(--line)}.strip div:first-child{border-top:0}}
+@media(prefers-reduced-motion:reduce){.hc{animation:none}}
 @media(max-width:520px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Corporate brutalism */
+*,*::before,*::after{border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
+body{font-family:"Archivo",system-ui,sans-serif;letter-spacing:-.005em}
+h1,h2,h3{font-family:"Archivo",sans-serif;letter-spacing:-.045em;font-weight:800;line-height:.98}
+.eyebrow,.tag,.n,.small,.steph,.strip b,.mrow em,.pct small,.mstats span,.plat,.hct span,.rt th,label.f,.opt-t,.count,.help{font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em}
+.eyebrow,.tag,.steph,.rt th,.count{text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.eyebrow{color:var(--ink);border-left:10px solid var(--accent);padding-left:10px}
+.brand{font:800 22px "Archivo";letter-spacing:-.05em;text-transform:uppercase}
+.brand i{border-radius:0;background:var(--accent);width:14px;height:14px}
+.btn{background:var(--accent);color:var(--accent-ink);border:2px solid var(--line);padding:14px 24px;text-transform:uppercase;font:700 14px "IBM Plex Mono",monospace;letter-spacing:.06em}
+.btn:hover{background:var(--ink);color:var(--surface)}
+.btn:active{transform:none}
+.btn.alt{background:var(--surface);color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--surface)}
+.chip,.opt,.pill{border:2px solid var(--line);background:var(--surface);font:500 14px "IBM Plex Mono",monospace}
+.chip:hover,.opt:hover,.pill:hover{transform:none;background:var(--soft)}
+.chip[aria-pressed=true],.opt[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.pill{text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:700;padding:9px 16px}
+.pill.solid{background:var(--accent);color:var(--accent-ink)}
+.bar span{height:6px}
+.bar span.on{background:var(--ink)}
+input[type=text],input[type=email],textarea{border:2px solid var(--line);background:var(--surface)}
+input[type=range]{accent-color:var(--ink)}
+.card,.mcard,.box,.panel,.stp,.rbox,.ovp,.qk div{border:2px solid var(--line);background:var(--surface)}
+.mcard{border-width:2px;border-top-width:10px}
+.pct{color:var(--ink)}
+.track{height:10px;background:var(--soft)}
+.track i{background:var(--ink)}
+.av{background:var(--ink)!important;color:var(--surface);border:0}
+.yes li::before{color:var(--good)}
+.no li::before{color:var(--warn)}
+.rt{border-collapse:collapse;width:100%}
+.rt th{background:var(--ink);color:var(--surface);text-align:left;padding:8px 10px}
+.rt td{border-bottom:1px solid var(--line);padding:8px 10px}
+.near{background:var(--warn);color:#fff;padding:6px 10px;display:inline-block;font:700 12px "IBM Plex Mono",monospace;text-transform:uppercase}
+.okl{font:700 12px "IBM Plex Mono",monospace;text-transform:uppercase;color:var(--good)}
+/* landing */
+.hero2{border:2px solid var(--line);background:var(--surface) repeating-linear-gradient(90deg,transparent 0 119px,var(--soft) 119px 120px);min-height:min(88vh,780px)}
+.nav2{border-bottom:2px solid var(--line);padding:0;gap:0;align-items:stretch;background:var(--surface)}
+.nav2 .brand{padding:16px 24px;border-right:2px solid var(--line);display:flex;align-items:center}
+.pills{gap:0}
+.pills .pill{border:0;border-left:2px solid var(--line);padding:0 22px;display:flex;align-items:center;min-height:56px}
+.hl h1{font-size:clamp(46px,7.4vw,108px);letter-spacing:-.06em;max-width:9ch;line-height:.92;text-transform:none}
+.grad{background:var(--accent);color:var(--accent-ink);-webkit-background-clip:border-box;background-clip:border-box;padding:0 .08em}
+.hl .lead{color:var(--ink);font-size:18px;max-width:38ch;border-left:2px solid var(--line);padding-left:14px}
+.blob{inset:8% 2% 8% 12%;background:var(--accent);opacity:1;border:2px solid var(--line)}
+.tag{background:var(--ink);color:var(--surface);border:0;top:0;right:0;padding:6px 12px}
+.hc{border:2px solid var(--line);background:var(--surface)}
+.hct b{font-family:"Archivo";letter-spacing:-.03em}
+.hcs{color:var(--ink)}
+.strip{background:var(--ink);color:var(--surface);border-top:2px solid var(--line)}
+.strip div{border-left:1px solid var(--muted)}
+.strip b{color:var(--accent-ink);background:var(--accent);padding:2px 8px}
+.strip span{text-transform:uppercase;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.04em}
+.ov{background:rgba(0,0,0,.7)}
+.ovx{border:2px solid var(--line);background:var(--surface)}
+.qk b{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -116,17 +243,8 @@ a.btn{display:inline-block;text-decoration:none}
   <main id="app" aria-live="polite"></main>
 </div>
 <script>
-const OFFER={price:"",timing:""}; // Optional: fill in, for example price:"Free during the beta", timing:"We reply within 3 business days"
-const TEAM_EMAIL=""; // Put your team's email here to show an Open email button on the final screen
 const SIZES=[0,500,1000,2500,5000,10000,25000,50000];
-const AL="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
-function layout(){const L=[];STEPS.forEach(s=>s.f.forEach(f=>{if(f.type==="single")L.push([f,Math.ceil(Math.log2(f.o.length+1))]);else if(f.type==="multi")L.push([f,f.o.length]);else if(f.type==="slider")L.push([f,Math.ceil(Math.log2(f.arr.length))]);else if(f.type==="age")L.push([f,12])}));return L}
-function enc(v){let b="";layout().forEach(([f,n])=>{let x;if(f.type==="single")x=f.o.indexOf(v[f.k])+1;else if(f.type==="multi")x=f.o.reduce((a,o,i)=>a|(v[f.k].includes(o)?1<<i:0),0);else if(f.type==="slider")x=v[f.k];else x=((v.ageMin-13)<<6)|(v.ageMax-13);b+=x.toString(2).padStart(n,"0")});while(b.length%5)b+="0";const d=b.match(/.{5}/g).map(c=>parseInt(c,2));d.push(d.reduce((a,x,i)=>a+x*(i+1),0)%32);return d.map(x=>AL[x]).join("").match(/.{1,5}/g).join("-")}
-function dec(s){try{s=s.toUpperCase().replace(/[^0-9A-Z]/g,"").replace(/O/g,"0").replace(/[IL]/g,"1");const d=[...s].map(c=>{const i=AL.indexOf(c);if(i<0)throw 0;return i});const ck=d.pop();if(d.reduce((a,x,i)=>a+x*(i+1),0)%32!==ck)return null;const b=d.map(x=>x.toString(2).padStart(5,"0")).join("");let p=0;const v={};layout().forEach(([f,n])=>{const x=parseInt(b.substr(p,n),2);p+=n;if(f.type==="single")v[f.k]=x>0?f.o[x-1]||"":"";else if(f.type==="multi")v[f.k]=f.o.filter((o,i)=>x&(1<<i));else if(f.type==="slider")v[f.k]=x;else{v.ageMin=(x>>6)+13;v.ageMax=(x&63)+13}});return p>b.length?null:v}catch(e){return null}}
-function emailText(){const L=["Lineup response","Code: "+enc(S.v)];STEPS.forEach(s=>s.f.forEach(f=>{if(["text","textarea","email"].includes(f.type)){const t=(S.v[f.k]||"").trim().replace(/\s*\n\s*/g," ");if(t)L.push(f.label+": "+t)}}));return L.join("\n")}
-function decodeMsg(t){t=t||"";const m=t.match(/Code:\s*([0-9A-Za-z-]+)/),v=dec(m?m[1]:t);if(!v)return null;t.split(/\r?\n/).forEach(l=>{const i=l.indexOf(": ");if(i>0){const lab=l.slice(0,i).trim();STEPS.forEach(s=>s.f.forEach(f=>{if(f.label===lab&&["text","textarea","email"].includes(f.type))v[f.k]=l.slice(i+2)}))}});return v}
 
-function answersFrom(v){const rows=[];STEPS.forEach(s=>s.f.forEach(f=>{if(f.type==="check")return;const x=v[f.k];let t;if(f.type==="slider")t=f.txt(x);else if(f.type==="age")t=ageTxt(v.ageMin,v.ageMax);else if(f.type==="multi")t=(x||[]).join(", ");else t=(x||"").trim();if(t)rows.push([f.label,t])}));return rows}
 const BUDGETS=[500,1000,2500,5000,10000,25000,50000,100000];
 const usd=n=>"$"+n.toLocaleString("en-US");
 const fmt=n=>n>=1000?(n/1000)+"K":String(n);
@@ -142,10 +260,12 @@ const STEPS=[
 {t:"What is the campaign?",h:"Tell us what you want to achieve and how you want to work together.",f:[
  {k:"objective",type:"multi",label:"Campaign objective",help:"Choose all that apply.",req:"Choose at least one campaign objective.",o:["Brand awareness","Sales or sign-ups","Product demos","Community building","App installs","Event promotion"]},
  {k:"partnership",type:"multi",label:"Partnership type",help:"Choose all that apply.",req:"Choose at least one partnership type.",o:["Sponsored stream","Product giveaway","Affiliate or promo code","Long-term ambassador","Tournament or event","Product seeding"]},
+ {k:"numStreamers",type:"single",label:"Number of streamers",help:"How many streamers do you want to work with?",req:"Choose how many streamers you want.",o:["1","2 to 3","4 or more"]},
  {k:"budget",type:"slider",label:"Budget",help:"Total campaign budget in US dollars.",arr:BUDGETS,txt:budTxt}]},
 {t:"Who do you want to reach?",h:"Describe the viewers you want to see your brand.",f:[
  {k:"age",type:"age",label:"Target age range",help:"Drag both ends to set the range."},
- {k:"size",type:"slider",label:"Target audience size",help:"The smallest streamer audience you would consider.",arr:SIZES,txt:sizeTxt},
+ {k:"aud",type:"single",label:"Target audience size",help:"How many followers should the streamer have?",req:"Choose a target audience size.",o:["Any size","Under 2K","2K to 10K","10K to 50K","50K to 200K","200K or more"]},
+ {k:"size",type:"slider",label:"Average viewers per sponsored stream",help:"The minimum average live viewers you want.",arr:SIZES,txt:sizeTxt},
  {k:"location",type:"multi",label:"Target location",help:"Choose all that apply.",req:"Choose at least one target location.",o:["North America","Europe","Asia-Pacific","Latin America","Middle East and Africa","Worldwide"]},
  {k:"locationNote",type:"text",label:"Specific countries or cities",opt:1,ph:"Example: South Korea, Japan, Toronto"},
  {k:"language",type:"multi",label:"Sponsorship language",help:"The language the streamer should speak on stream.",o:["English","Korean","Japanese","Spanish","Portuguese","French","German","Chinese"]},
@@ -160,11 +280,7 @@ const STEPS=[
  {k:"refuse",type:"multi",label:"Partnerships you would refuse",help:"We will not suggest streamers with these traits.",req:"Choose what you would refuse, or No restrictions.",none:"No restrictions",o:["Gambling content","Mature or adult themes","Heavy profanity","Political content","Past controversies","Competitor sponsorships","No restrictions"]},
  {k:"refuseNote",type:"textarea",label:"Other deal-breakers",opt:1,ph:"Name any streamers, topics, or brands to avoid"},
  {k:"experience",type:"single",label:"Previous creator experience",req:"Choose your previous creator experience.",o:["None yet","A few one-off sponsorships","Ongoing creator partnerships"]},
- {k:"experienceNote",type:"textarea",label:"What worked or did not work",opt:1,ph:"Share anything from past campaigns that we should know"}]},
-{t:"Where should we send your matches?",h:"We will email you a list of streamers who fit your answers.",f:[
- {k:"contactName",type:"text",label:"Your name",opt:1,ph:"Full name"},
- {k:"email",type:"email",label:"Contact email",ph:"you@company.com"},
- {k:"consent",type:"check",label:"I agree to be contacted at this email about streamer matches."}]}
+ {k:"experienceNote",type:"textarea",label:"What worked or did not work",opt:1,ph:"Share anything from past campaigns that we should know"}]}
 ];
 
 const S={step:0,err:[],v:{ageMin:18,ageMax:34,budget:3,size:0,consent:false}};
@@ -214,62 +330,218 @@ function validate(){
   return errs;
 }
 
+const IN={G:"Gaming and tech hardware",F:"Food and drink",A:"Apparel and lifestyle",S:"Software and apps",N:"Finance and fintech",H:"Health and fitness",E:"Education and learning",M:"Entertainment and media"};
+const PL={T:"Twitch",Y:"YouTube",K:"Kick",L:"TikTok Live",C:"CHZZK",O:"SOOP"};
+const RG={NA:"North America",EU:"Europe",AP:"Asia-Pacific",LA:"Latin America",ME:"Middle East and Africa",W:"Worldwide"};
+const LG={en:"English",ko:"Korean",ja:"Japanese",es:"Spanish",pt:"Portuguese",fr:"French",de:"German",zh:"Chinese"};
+const PT={s:"Sponsored stream",g:"Product giveaway",a:"Affiliate or promo code",l:"Long-term ambassador",t:"Tournament or event",d:"Product seeding"};
+const FL={p:"Political content",m:"Mature or adult themes",f:"Heavy profanity",g:"Gambling content",c:"Past controversies"};
+const VL={su:"Sustainability",in:"Inclusivity",no:"Innovation",fa:"Family-friendly",co:"Competition",cr:"Creativity",cm:"Community",hu:"Humor",we:"Wellness",ed:"Education"};
+const ST={r:"Reviews and demos",e:"High-energy entertainment",d:"Educational and how-to",c:"Competitive play",h:"Chill and conversational"};
+const XP={n:"none",s:"some",l:"lots"},AV={l:0,m:1,h:2};
+const BANDS=[[13,17],[18,24],[25,34],[35,65]],BAND_TXT=["13 to 17","18 to 24","25 to 34","35+"];
+const AUD_OPTS=["Any size","Under 2K","2K to 10K","10K to 50K","50K to 200K","200K or more"],AUD_EDGES=[2000,10000,50000,200000];
+const audBucket=n=>AUD_EDGES.filter(e=>n>=e).length;
+const ADJ={G:"M|S",M:"G|A|F",S:"E|N|G",E:"S|H|N",H:"F|A|E",F:"H|M",A:"M|H",N:"S|E"};
+const nbr=c=>{const o=new Set((ADJ[c]||"").split("|").filter(Boolean));Object.keys(ADJ).forEach(k=>{if(ADJ[k].split("|").includes(c))o.add(k)});return[...o]};
+const nbr2=c=>{const n1=nbr(c),o=new Set();n1.forEach(a=>nbr(a).forEach(b=>{if(b!==c&&!n1.includes(b))o.add(b)}));return[...o]};
+const ex=(t,m)=>t?t.split("|").map(k=>m[k]):[];
+
+// Scoring rules. The landing page prints these same tables, so the page always shows what the code does.
+const TIERS={
+content:{title:"Content and industry",rows:[["Exact fit",25,"Your industry is the streamer’s main content category."],["Very strong fit",20,"Your industry is another of the streamer’s content categories."],["Related",15,"The streamer covers a neighboring industry. “Other” industries count as related."],["Weak relation",5,"Only a distant link: a neighbor of a neighboring industry."],["No relation",0,"No link to your industry."]]},
+age:{title:"Audience age",rows:[["Exact match",10,"Ages in common are at least 95% of all ages in either range."],["Strong overlap",8,"70% to 94%."],["Partial overlap",5,"45% to 69%."],["Weak overlap",2,"1% to 44%."],["No overlap",0,"No ages in common."]]},
+aud:{title:"Audience size (followers)",rows:[["Within target range",10,"The follower count is inside the range you chose, or you chose any size."],["Slightly outside",8,"One range away."],["Moderately outside",5,"Two ranges away."],["Far outside",2,"Three ranges away."],["Completely unsuitable",0,"Four ranges away."]]},
+views:{title:"Average views",rows:[["Meets or exceeds target",10,"Average live viewers are at or above your minimum."],["Very close",8,"80% to 99% of your minimum."],["Moderate difference",5,"50% to 79%."],["Large difference",2,"25% to 49%."],["Very far below target",0,"Under 25%."]]},
+values:{title:"Values and brand",rows:[["Excellent fit",20,"Values in common are at least 75% of all values either of you lists."],["Strong fit",15,"50% to 74%."],["Average fit",10,"25% to 49%."],["Weak fit",5,"Under 25%, including none."],["Contradictory values",0,"You chose Family-friendly and the streamer’s content has mature themes or heavy profanity."]]},
+exp:{title:"Sponsorship experience",rows:[["Both relevant",15,"You and the streamer both have sponsorship experience, and the streamer has worked in your industry."],["Different sectors",12,"Both have experience, but the streamer has not worked in your industry."],["Only one side",8,"Only you or only the streamer has experience."],["Neither",5,"Neither side has sponsorship experience."]]},
+avail:{title:"Availability",rows:[["Clearly fits",10,"The streamer’s availability meets your campaign’s need."],["Probably compatible",7,"One step short."],["Requires negotiation",4,"Two steps short. One streamer needs high availability, 2 to 3 streamers need medium, 4 or more need low."]]}
+};
+const GROUPS=[["Content and industry fit","25 points",["content"]],["Audience fit","30 points, in three parts",["age","aud","views"]],["Values and brand fit","20 points",["values"]],["Sponsorship experience fit","15 points",["exp"]],["Sponsorship availability fit","10 points",["avail"]]];
+const CHECKS=[["Platform","At least one platform in common."],["Budget","Your budget is at least the streamer’s minimum fee."],["Language","At least one language in common, if you chose languages."],["Location","The streamer’s audience is in a region you want. Worldwide counts for any region."],["Partnership type","At least one partnership format in common."],["Refused sponsorships","Neither side refuses the other: no trait you refuse, no recent sponsorship in your industry if you refuse competitors, and the streamer does not refuse your industry."]];
+const LEVELS=[[85,"Excellent match","85 to 100"],[70,"Strong match","70 to 84"],[55,"Moderate match","55 to 69"],[0,"Weak match","Below 55"]];
+const pts=(k,i)=>TIERS[k].rows[i][1];
+
+// Streamer pool: name, platforms, content categories (main first), languages, audience region, avg live viewers, followers, audience age bands, minimum fee in US$, partnership types, content flags, style, values, sponsorship experience, industries worked with, availability, industries refused, recent sponsor industries, bio
+const STREAMERS=[
+["Hanbit Plays","C|O","G|M","ko","AP",8200,165000,"1|2",1500,"s|g|l","f","c","co|hu|cm","l","G|S","h","N","G","Ranked FPS and variety streams with a loyal late-night Korean audience."],
+["NovaQuill","Y|T","S|E","en|ko","W",5400,98000,"1|2",700,"s|a|l","","d","in|ed|cr","s","S|E","m","","S","Live coding lessons. Her chat treats tool picks as recommendations."],
+["ChefByte","T|Y","F|H","en","NA",3900,72000,"2|3",450,"s|g|a","","d","cm|we|cr","s","F","m","","F","Cook-along streams where viewers shop the ingredient list live."],
+["Sora Circuit","T|C","G|S","ja|en","AP",12500,240000,"1|2",2500,"s|d|l","","r","no|co","l","G|S","l","","G","Peripheral teardowns and benchmarks that buyers watch before purchasing."],
+["Luz del Juego","Y|T","G|M","es","LA",9800,185000,"0|1|2",1200,"s|g|t","f","e","hu|cm|co","l","G|M","h","","M","Spanish-language variety host with loud, loyal regional reach."],
+["Brickwise","T","E|M","en|de","EU",2100,34000,"0|1",250,"s|g|d","","h","cr|ed|fa","n","","h","","","Build-along streams with an unusually kind chat."],
+["FitFrame","T|Y","H|A","en","NA",6300,120000,"1|2",900,"s|a|l|d","","r","we|co|cm","l","H|A","m","","H","Workouts and honest gear reviews. Viewers ask for links."],
+["Mapleleaf Mike","T","G|F","en","NA",1800,26000,"2|3",200,"s|g","","h","cm|hu|fa","s","F","h","","","Small, tight community. He talks to every chatter by name."],
+["TurboTessa","Y|L","A|M","en|fr","EU",11000,310000,"0|1",1800,"s|a|d","f","e","hu|cr|in","l","A|M","m","N","A","Fast and funny, trend-driven. Her merch drops sell out in hours."],
+["Rook Report","Y","N|M|G","en","W",9300,150000,"1|2",1600,"s|a","","c","co|ed|no","s","N|G","m","","N","Chess and strategy shows with analytical, high-income viewers."],
+["Quiet Hours Kai","Y|O","S|E|H","ko|en","AP",3500,64000,"1|2",500,"s|a|g","","h","we|ed|cm","s","S|E","h","","","Study-with-me and productivity streams. Viewers stay for hours."],
+["Cozy Cass","T","G|A","en","NA",4200,78000,"1|2",650,"s|g|a|d","","h","cm|in|cr","s","A|G","h","","","Cozy-game streams and a lifestyle merch line her chat loves."],
+["Gridlock Gwen","T|Y","G|S","en|de","EU",6700,115000,"1|2|3",1100,"s|d|t","","r","no|co|ed","l","G|S","m","","G","Sim racing and hardware reviews for serious spenders."],
+["DJ Arcade Ghost","K","M|A","en","W",21000,520000,"1|2",4500,"s|t","m|f|g","e","hu|cr","l","M|A","l","","M","Music-and-chaos shows with huge peaks. Edgy, mature humor."],
+["Big Gulp Barry","T|K","F|M","en","NA",33000,880000,"1|2",6000,"s|t","m|f|c","e","hu","l","F|M","l","","F","Eating challenges and stunts. Massive reach, unfiltered."],
+["Sprout & Stream","T|Y","H|F|E","en","W",2900,48000,"2|3",400,"s|g|a|l","","d","su|we|ed","s","H|F","m","","H","Plant-based cooking and wellness for a trusting, older audience."],
+["Minji Moves","O|Y","H|A","ko","AP",7200,135000,"1|2",1000,"s|a|d|l","","r","we|cm","l","H|A|F","h","","H","Home workouts and gear reviews with a loyal Korean community."],
+["Byeol Bakes","O|C","F|E","ko","AP",2600,39000,"2|3",300,"s|g|a","","d","cr|cm|fa","n","","h","","","Baking lessons and cozy chat for a family-friendly audience."],
+["Daon Dev","C|Y","S|E","ko|en","AP",4100,70000,"1|2",600,"s|a|l","","d","no|ed|in","s","S","m","","S","Teaches app building live and reviews developer tools."],
+["Jiho Esports","C|O","G|M","ko","AP",15500,330000,"0|1",2800,"s|t|l","f|c","c","co|cm","l","G|M","m","N","G","Tournament play and team scrims with a young competitive crowd."],
+["Pixel Pilgrim","T","G","en","NA",14000,290000,"0|1",2200,"s|g|t","f","c","co|cm","l","G","h","","G","Ranked shooter grinder with a squad of regulars who copy his gear."],
+["Ledger Lena","Y|T","N|S|E","en","NA",2800,45000,"2|3",550,"s|a","","d","ed|no","s","N|S","l","","N","Explains money and apps in plain language to a calm, curious crowd."],
+["Sakura Sprint","T|Y","G|A|M","ja","AP",6100,128000,"0|1|2",1300,"s|a|d","","e","cr|hu|in","l","G|A","m","","A","Speedruns and fashion collabs for a Japanese-speaking audience."],
+["Rio Replay","L|Y","M|A|G","pt","LA",8800,160000,"0|1",1000,"s|g|d|t","f","e","hu|cm","s","M","h","","M","Portuguese-language reactions and games with huge chat energy."],
+["Elan Eco","Y|T","A|H|E","fr|en","EU",3300,56000,"1|2|3",500,"s|a|l","","d","su|in|ed","s","A|H","m","","","Sustainable living and slow-fashion streams for a values-led audience."],
+["Casey Cartridge","T|Y","G|M","en","NA",5200,92000,"2|3",800,"s|g|d","","h","cm|hu|fa","l","G|M","m","","G","Retro-game collector who streams to an older, nostalgic audience."],
+["Haru Hardware","Y|C","G|S","ko|ja","AP",5900,105000,"1|2",1200,"s|d|a","","r","no|ed","l","G|S","m","","G","Builds PCs live and benchmarks new hardware in Korean and Japanese."],
+["Mina Mukbang Live","O|Y","F|M","ko","AP",10200,205000,"1|2",1800,"s|g|a","","e","hu|cm","l","F|M","h","","F","Big eating shows with a very active Korean chat."],
+["Tariq Tactics","Y|K","G|N|M","en","ME",7400,118000,"1|2",1100,"s|t|a","p","c","co|cm","s","G|M","m","","G","Strategy games and esports commentary for a Middle East audience."],
+["Vera Voices","T|L","E|M|A","en|es","W",4800,84000,"1|2",700,"s|l|a","","h","in|cm|cr","s","E|M","h","","","Storytelling and just-chatting streams in English and Spanish."],
+["Wei Wired","Y|T","S|G","zh|en","AP",4700,82000,"1|2",800,"s|a|l","","d","no|ed","s","S","m","","S","Gadget reviews and tech explainers in Mandarin and English."],
+["Anja Arcade","T|Y","G|M","de|en","EU",5300,96000,"1|2",900,"s|g|t","","c","co|cm|hu","s","G|M","m","","G","German-language competitive play with a dedicated regional community."],
+["Nomad Nia","Y|L","A|M|H","en|fr","ME",3600,61000,"1|2",600,"s|a|d","","e","cr|hu|in","s","A","m","","","Travel and lifestyle streams for Middle East and North Africa viewers."],
+["Bruno Bytes","T|Y","S|E","pt|es","LA",3200,58000,"1|2",500,"s|a|g","","d","ed|no","n","","h","","","Programming tutorials in Portuguese and Spanish."],
+["Camila Cocina","Y|T","F|H","es","LA",4400,90000,"2|3",600,"s|g|a","","d","cm|we|cr","s","F","m","","F","Latin American home cooking that viewers cook along with."],
+["Finn Finance","Y|T","N|S","en|de","EU",2300,41000,"2|3",450,"s|a","","d","ed|no","s","N","l","","N","Plain-language investing and budgeting for European viewers."],
+["Aiko Arena","T|Y","G|M","ja","AP",9400,210000,"0|1",1700,"s|t|g","","e","co|hu|cm","l","G|M","h","","M","Fighting-game tournaments and variety shows for a Japanese audience."],
+["Dara Drops","L|K","A|M","en","NA",17000,380000,"0|1",3200,"s|d|a","f","e","hu|cr","l","A|M","m","","A","Streetwear drops and unboxings with a Gen Z audience."],
+["Seoul Strategist","C|O","G|E","ko","AP",5600,120000,"1|2",1000,"s|a|l","","c","co|ed|cm","s","G","m","","G","Strategy-game coaching in Korean for a loyal learner audience."],
+["Marta Makes","Y|T","A|E","es|en","EU",2700,52000,"1|2|3",400,"s|g|a","","d","cr|su|ed","s","A","h","","","Craft and upcycling streams in Spanish and English."],
+["Tiny Tavern Tom","T","G|E","en","NA",220,4800,"1|2|3",120,"s|g","","h","cm|hu|fa","n","","h","","","Cozy tavern-sim streams with a handful of devoted regulars."],
+["Yuna Yarn","O","A|E","ko","AP",180,3200,"1|2",80,"s|g|d","","h","cr|cm","n","","h","","","Knitting and craft streams in Korean."],
+["Lo-fi Leo","Y","S|M","en","EU",340,7600,"1|2",150,"s|a","","h","cr|we","n","","h","","","Chill coding and music streams with a small, steady crowd."],
+["Pao Pasta","Y","F","es","LA",260,5400,"2|3",100,"s|g","","d","cm|cr","n","","h","","","Home pasta streams in Spanish."],
+["Rin Retro","C","G","ko","AP",410,9100,"1|2",180,"s|g|d","","h","hu|cm","s","G","h","","","Retro console streams in Korean."],
+["Greta Gadgets","T","S|G","de|en","EU",480,9800,"1|2",200,"s|a|d","","r","no|ed","s","S","h","","","Small-channel gadget reviews with honest opinions."],
+["Hollis Hardcore","K|T","G|M","en","NA",12800,260000,"0|1|2",1900,"s|t|d","f","c","co|hu","l","G|M","m","","G","Kick-first shooter streamer with huge weekend peaks."],
+["Maya Markets","Y|T","N|E","en","NA",3100,57000,"2|3",500,"s|a|l","","d","ed|no|cm","s","N|S","m","","N","Beginner investing explained step by step."],
+["Coach Cal","T|Y","H|E","en","NA",4600,88000,"1|2|3",700,"s|a|l","","d","we|ed|cm","l","H|A","m","","H","Fitness coaching live with form checks and gear talk."],
+["Skye Stitch","L|Y","A|M","en","NA",7800,175000,"0|1",1100,"s|a|d","","e","cr|hu|in","s","A","h","","A","Thrift flips and outfit builds for a young audience."],
+["Devon Debug","T|Y","S|E","en","NA",3700,66000,"1|2",600,"s|a|g","","d","no|ed|cm","s","S","h","","S","Debugging marathons and developer tool reviews."],
+["Pierre Plays","Y|T","G|M","fr|en","EU",6200,121000,"1|2",1000,"s|g|t","","e","hu|cm|co","s","G|M","m","","G","French-language variety gaming with a close chat."],
+["Lena Landwirt","Y|T","F|H","de|en","EU",3500,63000,"2|3",500,"s|g|a","","d","su|we|cm","s","F|H","m","","F","Farm-to-table cooking streams for a German-speaking crowd."],
+["Isabel Ink","T|Y","M|A","es|en","EU",5400,104000,"1|2",800,"s|a|d","","e","cr|hu|in","l","M|A","m","","M","Illustration streams and comic reviews in Spanish and English."],
+["Kasper Kode","Y|T","S|G","de|en","EU",4300,79000,"1|2",650,"s|a|l","","r","no|ed|co","s","S|G","m","","S","German-language software reviews and productivity setups."],
+["Jae Jukebox","O|C","M|A","ko","AP",9100,190000,"1|2",1500,"s|t|a","","e","cr|hu|cm","l","M|A","m","","M","Music request streams with a very loyal Korean audience."],
+["Sumin Software","C|Y","S|E","ko|en","AP",3900,69000,"1|2",600,"s|a|l","","d","no|ed|in","s","S","h","","S","Beginner app-building tutorials in Korean."],
+["Hyun Hedge","Y|O","N|E","ko","AP",3000,54000,"2|3",550,"s|a","","d","ed|no","s","N","m","","N","Korean-language personal finance and investing explainers."],
+["Kenji Kitchen","T|Y","F|H","ja","AP",4800,92000,"2|3",700,"s|g|a","","d","cm|we|cr","s","F","m","","F","Japanese home cooking streams with seasonal menus."],
+["Lian Live","Y|L","M|G","zh|en","AP",11500,260000,"0|1|2",1400,"s|g|t","","e","hu|cm|cr","l","M|G","h","","M","Mandarin variety streams with big interactive events."],
+["Mei Mods","T|Y","G|S","zh|ja","AP",6900,138000,"1|2",1100,"s|d|a","","r","no|co|ed","l","G|S","m","","G","Game mod showcases and PC hardware tests."],
+["Takumi Teach","Y|T","E|S","ja|en","AP",3400,61000,"1|2|3",500,"s|a|l","","d","ed|no|in","s","E|S","h","","E","Japanese-language study and language-learning streams."],
+["Valentina Vida","Y|L","H|A","es","LA",5100,99000,"1|2",600,"s|a|d","","d","we|cm|cr","s","H|A","h","","H","Wellness routines and home workouts in Spanish."],
+["Thiago Tech","Y|T","S|G","pt","LA",4700,86000,"1|2",600,"s|a|d","","r","no|ed|co","s","S|G","m","","S","Brazilian gadget reviews and app walkthroughs."],
+["Lucia Looks","L|Y","A|M","es","LA",7300,148000,"0|1",900,"s|a|d","","e","cr|hu|in","s","A|M","h","","A","Fashion hauls and styling streams with a young regional audience."],
+["Mateo Money","Y","N|E","es|pt","LA",2600,46000,"2|3",450,"s|a","","d","ed|no|cm","n","","m","","N","Personal finance basics for Spanish and Portuguese speakers."],
+["Omar Eats","Y|K","F|M","en|fr","ME",4300,81000,"1|2",600,"s|g|a","","e","hu|cm|cr","s","F|M","m","","F","Street-food tours and cooking streams across the region."],
+["Layla Learns","Y|T","E|S","en|fr","ME",2800,49000,"1|2|3",450,"s|a|l","","d","ed|in|no","s","E","m","","E","Study skills and tech-learning streams."],
+["Karim Kicks","K|Y","G|M","en","ME",8200,160000,"0|1",1200,"s|t|g","f","c","co|hu|cm","s","G|M","m","","G","Competitive gaming with loud, loyal regional fans."],
+["Noor Nutrition","Y|T","H|F","en|fr","ME",3300,57000,"2|3",500,"s|a|g","","d","we|ed|cm","s","H|F","m","","H","Nutrition and healthy-cooking streams."],
+["Riley Remote","T|Y","S|E","en","W",4000,73000,"1|2",650,"s|a|l","","h","no|ed|in","s","S|E","h","","S","Remote-work tool reviews and productivity chats."],
+["Sam Stage","Y|T","M|E","en","W",9800,205000,"1|2",1500,"s|t|l","","e","hu|cr|cm","l","M|E","m","","M","Live talk shows with guests from across the creator world."]
+].map(a=>({name:a[0],plat:ex(a[1],PL),nc:a[2].split("|"),niches:ex(a[2],IN),langs:ex(a[3],LG),region:RG[a[4]],viewers:a[5],followers:a[6],ages:a[7].split("|").map(Number),minRate:a[8],part:ex(a[9],PT),flags:ex(a[10],FL),style:ST[a[11]],values:ex(a[12],VL),exp:XP[a[13]],sectors:ex(a[14],IN),avail:AV[a[15]],refuses:ex(a[16],IN),recent:ex(a[17],IN),blurb:a[18]}));
+
+function evalS(s,v){
+  const failed=[],shared=s.plat.filter(p=>v.platform.includes(p));
+  if(!(v.platform.includes("No preference")||shared.length))failed.push("Platform");
+  if(BUDGETS[v.budget]<s.minRate)failed.push("Budget");
+  const sl=s.langs.filter(l=>v.language.includes(l));
+  if(v.language.length&&!sl.length)failed.push("Language");
+  if(!(v.location.includes("Worldwide")||s.region==="Worldwide"||v.location.includes(s.region)))failed.push("Location");
+  if(!s.part.some(p=>v.partnership.includes(p)))failed.push("Partnership type");
+  const ref=v.refuse.filter(x=>x!=="No restrictions");
+  if(s.refuses.includes(v.industry)||ref.some(x=>x==="Competitor sponsorships"?s.recent.includes(v.industry):s.flags.includes(x)))failed.push("Refused sponsorships");
+  const code=Object.keys(IN).find(k=>IN[k]===v.industry);
+  const t={};
+  t.content=v.industry==="Other"?2:s.niches[0]===v.industry?0:s.niches.includes(v.industry)?1:s.nc.some(c=>nbr(code).includes(c))?2:s.nc.some(c=>nbr2(code).includes(c))?3:4;
+  let cov=0,sy=0;s.ages.forEach(b=>{sy+=BANDS[b][1]-BANDS[b][0]+1;cov+=Math.max(0,Math.min(v.ageMax,BANDS[b][1])-Math.max(v.ageMin,BANDS[b][0])+1)});
+  const sh=cov/((v.ageMax-v.ageMin+1)+sy-cov);
+  t.age=sh>=.95?0:sh>=.7?1:sh>=.45?2:sh>0?3:4;
+  const ai=AUD_OPTS.indexOf(v.aud);
+  t.aud=ai<=0?0:Math.abs(audBucket(s.followers)-(ai-1));
+  const T=SIZES[v.size],q=T===0?9:s.viewers/T;
+  t.views=q>=1?0:q>=.8?1:q>=.5?2:q>=.25?3:4;
+  const common=v.values.filter(x=>s.values.includes(x)),rv=common.length/((v.values.length+s.values.length-common.length)||1);
+  const fam=v.values.includes("Family-friendly")&&s.flags.some(f=>f==="Mature or adult themes"||f==="Heavy profanity");
+  t.values=fam?4:rv>=.75?0:rv>=.5?1:rv>=.25?2:3;
+  const cAny=v.experience!=="None yet",sAny=s.exp!=="none";
+  t.exp=cAny&&sAny?(s.sectors.includes(v.industry)?0:1):(cAny||sAny)?2:3;
+  const need=v.numStreamers==="1"?2:v.numStreamers==="2 to 3"?1:0,gap=need-s.avail;
+  t.avail=gap<=0?0:gap===1?1:2;
+  const parts=Object.keys(TIERS).map(k=>({key:k,label:TIERS[k].title,pts:pts(k,t[k]),max:TIERS[k].rows[0][1],tier:TIERS[k].rows[t[k]][0]}));
+  const total=parts.reduce((a,p)=>a+p.pts,0);
+  const level=LEVELS.find(l=>total>=l[0])[1];
+  const why=[];
+  if(t.content===0)why.push("Their main content category is "+v.industry+".");
+  else if(t.content===1)why.push("They also stream "+v.industry+" content.");
+  else if(t.content===2&&v.industry!=="Other")why.push("They cover a neighboring industry.");
+  if(shared.length)why.push("Active on "+shared.join(" and ")+".");
+  if(sl.length)why.push("Streams in "+sl.join(" and ")+".");
+  if(common.length)why.push("Shares your values: "+common.join(", ")+".");
+  if(t.age<=1)why.push("Audience ages cover your "+v.ageMin+" to "+(v.ageMax>=65?"65+":v.ageMax)+" target.");
+  if(t.views===0&&T>0)why.push("Averages "+fmt(s.viewers)+" live viewers, meeting your target.");
+  if(t.aud===0&&ai>0)why.push("Follower count of "+fmt(s.followers)+" is in your target range.");
+  if(BUDGETS[v.budget]>=s.minRate)why.push("Minimum fee of "+usd(s.minRate)+" fits your budget.");
+  return {s,failed,why:why.slice(0,4),r:{total,level,parts},sty:v.style.includes(s.style)?1:0};
+}
+function recommend(v){
+  const all=STREAMERS.map(s=>evalS(s,v));
+  const cmp=(a,b)=>b.r.total-a.r.total||b.sty-a.sty||b.s.viewers-a.s.viewers||(a.s.name<b.s.name?-1:1);
+  const out=all.filter(x=>!x.failed.length).sort(cmp).slice(0,3);
+  if(out.length<3)out.push(...all.filter(x=>x.failed.length).sort((a,b)=>a.failed.length-b.failed.length||cmp(a,b)).slice(0,3-out.length));
+  return out;
+}
+const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return "hsl("+h+" 55% 40%)"};
+function matchesHTML(res){
+  return res.map((x,i)=>{const s=x.s,r=x.r;return `<article class="mcard"><div class="mh"><div class="av" style="background:${hue(s.name)}">${esc(s.name.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase())}</div>
+  <div><h3>${i+1}. ${esc(s.name)}</h3><div class="plat">${esc(s.plat.join(", "))} · ${esc(s.region)} audience · ${esc(s.langs.join(", "))}</div></div>
+  <div class="pct">${r.total}<small>out of 100 · ${r.level}</small></div></div>
+  <p class="blurb">${esc(s.blurb)}</p>
+  ${x.failed.length?`<p class="near">Near match. Does not meet: ${esc(x.failed.join(", "))}.</p>`:`<p class="okl">Passes all six essential checks.</p>`}
+  <div class="mstats"><div><b>${fmt(s.viewers)}</b><span>avg live viewers</span></div><div><b>${fmt(s.followers)}</b><span>followers</span></div><div><b>${usd(s.minRate)}</b><span>minimum fee</span></div><div><b>${esc(s.ages.map(a=>BAND_TXT[a]).join(", "))}</b><span>audience ages</span></div></div>
+  <div class="mcols"><div><h4>Why it fits</h4><ul>${x.why.map(w=>`<li>${esc(w)}</li>`).join("")||"<li>Closest available match to your answers.</li>"}</ul></div>
+  <div><h4>How the score adds up</h4>${r.parts.map(p=>`<div class="brow"><span>${esc(p.label)}<small>${esc(p.tier)}</small></span><div class="track"><i style="width:${Math.round(p.pts/p.max*100)}%"></i></div><em>${p.pts}/${p.max}</em></div>`).join("")}</div></div></article>`}).join("");
+}
+
 function landing(){
-  const rows=[["Scope","One questionnaire. One list of compatible streamers, sent to your email."]];
-  if(OFFER.timing)rows.push(["Timing",OFFER.timing]);
-  if(OFFER.price)rows.push(["Price",OFFER.price]);
-  rows.push(["Limit","We suggest streamers. We do not guarantee that a streamer accepts, or any views, sales, or sign-ups."]);
-  rows.push(["Next action","Start the questionnaire, then email us your message."]);
-  const cta=`<div class="cta"><button class="btn" data-act="start">Start the questionnaire</button><button class="btn alt" data-act="share">Share this page</button><span class="toast sharemsg" role="status"></span></div>`;
-  return `<section class="land"><div class="eyebrow">Beta · Streamer sponsorship matching</div>
-  <h1>Find streamers who fit your brand.</h1>
-  <p class="lead">Planning a sponsorship? Tell us about your company, budget, and audience once. We compare your answers with streamers and email you a list of the ones who fit.</p>
-  ${cta}<p class="small" style="margin-top:12px">Six short steps, about five minutes.</p>
-
-  <div class="sec"><h2>See how it works</h2><p class="sub2">Answer, get a code, receive your list.</p>
-  <div class="steps">
-   <div class="stp"><div class="n">01 · ANSWER</div><h3>Tell us what you need</h3><div class="mock" aria-hidden="true"><div class="small" style="margin-bottom:6px">Preferred platform</div><span class="mc on">Twitch</span><span class="mc">YouTube</span><span class="mc on">Kick</span><div class="small" style="margin-top:8px">Budget: up to $5,000</div><div class="ms"><i></i><b></b></div></div><p>Pick your goal, budget, audience, and deal-breakers.</p></div>
-   <div class="stp"><div class="n">02 · CODE</div><h3>Get a short code</h3><div class="mock" aria-hidden="true"><div class="small">Your response code</div><div class="mk">8F34D-K2M9Q-7XT4A-HB</div><span class="mb">Copy email message</span></div><p>The code saves your choices. Copy the message and email it to us.</p></div>
-   <div class="stp"><div class="n">03 · RESULT</div><h3>Receive your list</h3><div class="mock" aria-hidden="true"><div class="small">Email: Streamers for your campaign</div><div class="mr"><span>Streamer A · Twitch</span><span>Fits budget</span></div><div class="mr"><span>Streamer B · YouTube</span><span>Fits region</span></div><div class="mr"><span>Streamer C · Kick</span><span>Fits audience</span></div></div><p>We email streamers who match your answers.</p></div>
-  </div><p class="small" style="margin-top:12px">Illustrative interface. Streamer names are placeholders.</p></div>
-
-  <div class="sec"><h2>What this beta does, and does not do</h2><p class="sub2">So you know what to expect before you start.</p>
-  <div class="two"><div class="box yes"><h3>What works today</h3><ul>
-   <li>Six short steps cover your industry, goal, budget, audience, location, language, platform, values, and deal-breakers.</li>
-   <li>A short response code saves your multiple-choice answers.</li>
-   <li>We compare your answers with streamers and email you the ones who fit.</li>
-   <li>We leave out streamers that match something you said you would refuse.</li></ul></div>
-  <div class="box no"><h3>What it does not do yet</h3><ul>
-   <li>It does not show streamer matches on screen. Your list arrives by email.</li>
-   <li>It does not send your answers automatically. You email us the message.</li>
-   <li>It does not contact streamers for you or sign any deal.</li>
-   <li>It does not guarantee views, sales, or that a streamer accepts.</li>
-   <li>It does not handle payment or contracts.</li></ul></div></div></div>
-
-  <div class="sec"><h2>The offer</h2><p class="sub2">Scope, limits, and your next step.</p>
-  <div class="panel"><dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl></div></div>
-
-  <footer class="sec" style="margin-top:44px"><h2>Ready to try it?</h2><p class="sub2">It takes about five minutes. Know another company looking for streamers? Send them this page.</p>${cta}</footer></section>`;
+  const tbl=k=>`<table class="rt"><tr><th>Level</th><th>Points</th><th>When</th></tr>${TIERS[k].rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td>${esc(r[2])}</td></tr>`).join("")}</table>`;
+  const how=`<div class="sec" id="how"><h2>How we pick your matches</h2><p class="sub2">Every match comes from the same fixed rules, with no randomness and no guesswork. The same answers always give the same result.</p>
+  <p class="steph">STEP 1 · SIX ESSENTIAL CHECKS</p><div class="box"><p style="margin-top:0">A streamer must pass all six checks to be considered. Failing one removes them.</p>
+  <table class="rt"><tr><th>Check</th><th>Rule</th></tr>${CHECKS.map(c=>`<tr><td style="font-weight:700">${esc(c[0])}</td><td>${esc(c[1])}</td></tr>`).join("")}</table></div>
+  <p class="steph">STEP 2 · COMPATIBILITY SCORE OUT OF 100</p><p class="sub2" style="margin-bottom:0">Each streamer who passes earns points in five categories. The tables show exactly how many.</p>
+  ${GROUPS.map(g=>`<div class="rules" style="margin-top:14px"><div class="rbox" style="grid-column:1/-1"><h3>${esc(g[0])} <span class="small" style="font-weight:400">· ${esc(g[1])}</span></h3><div class="rules" style="margin-top:6px">${g[2].map(k=>`<div><div class="small" style="font-weight:700;margin-bottom:6px">${esc(TIERS[k].title)}${g[2].length>1?" (up to "+TIERS[k].rows[0][1]+")":""}</div>${tbl(k)}</div>`).join("")}</div></div></div>`).join("")}
+  <p class="steph">STEP 3 · RANKING AND MATCH LEVELS</p><div class="box"><p style="margin-top:0">We rank the streamers who pass all six checks by total score and show the top three. Ties go to the streamer whose style matches your preference, then to the one with more average viewers. If fewer than three streamers pass every check, the closest ones fill the remaining spots and are marked as near matches.</p>
+  <table class="rt"><tr><th>Score</th><th>Match level</th></tr>${LEVELS.map(l=>`<tr><td style="font-weight:700">${l[2]}</td><td>${l[1]}</td></tr>`).join("")}</table></div></div>`;
+  const ex=[["Hanbit Plays","Gaming · CHZZK","HP",88,"Excellent match"],["Mina Mukbang","Food · SOOP","MM",81,"Strong match"],["Vera Voices","Variety · Twitch","VV",74,"Strong match"]];
+  const card=(e,i)=>`<div class="hc hc${i}"><div class="av" style="background:${hue(e[0])};width:44px;height:44px;font-size:16px">${e[2]}</div><div class="hct"><b>${e[0]}</b><span>${e[1]}</span></div><div class="hcs">${e[3]}<small>/100</small></div></div>`;
+  const ov=(id,title,body)=>`<div class="ov" id="ov-${id}" hidden role="dialog" aria-modal="true" aria-label="${title}"><div class="ovp"><button class="ovx" data-act="close" aria-label="Close">&times;</button>${body}</div></div>`;
+  const limits=`<h2>What this beta does, and does not do</h2><div class="two" style="margin-top:18px"><div class="box yes"><h3>What works today</h3><ul><li>Five short steps about your brand and campaign.</li><li>Six essential checks remove streamers that do not fit.</li><li>A published 100-point score ranks the rest.</li><li>Your top three appear on screen, each with its reasons.</li></ul></div><div class="box no"><h3>What it does not do yet</h3><ul><li>It does not contact streamers or sign any deal.</li><li>It does not guarantee views, sales, or that a streamer accepts.</li><li>It does not handle payment or contracts.</li><li>It does not save your answers after you close the page.</li></ul></div></div>`;
+  const quick=`<h2 style="font-size:clamp(26px,4.5vw,36px)">How we pick your matches</h2><p class="sub2" style="margin-top:8px">Fixed rules. No AI, no randomness. The same answers always give the same result.</p><div class="qk"><div><b>1</b>Six essential checks remove streamers who do not fit.</div><div><b>2</b>The rest earn up to 100 points across five categories.</div><div><b>3</b>The three highest scores are your matches.</div></div><p class="small" style="margin:18px 0 0">Full rules and every point value are below.</p>`;
+  return `<section class="land2"><div class="hero2">
+  <nav class="nav2"><div class="brand"><i></i>Lineup</div><div class="pills"><button class="pill" data-act="panel" data-p="how">How we pick</button><button class="pill" data-act="panel" data-p="limits">Limits</button><button class="pill solid" data-act="share">Share</button></div></nav>
+  <div class="hgrid"><div class="hl"><div class="eyebrow">Beta · Streamer sponsorship matching</div>
+   <h1>Find the streamers who <span class="grad">fit</span> your brand.</h1>
+   <p class="lead">Answer five short steps. Get your top three streamer matches, with the score and reasons behind each.</p>
+   <div class="cta"><button class="btn" data-act="start">Start matching</button><button class="btn alt" data-act="panel" data-p="how">See how we pick</button></div>
+   <p class="small" style="margin-top:12px">About five minutes. <span class="sharemsg toast" role="status"></span></p></div>
+  <div class="hr" aria-hidden="true"><div class="blob"></div><div class="tag">Example result</div>${ex.map(card).join("")}</div></div>
+  <div class="strip"><div><b>01</b><span>Answer five short steps</span></div><div><b>02</b><span>Six checks, one 100-point score</span></div><div><b>03</b><span>Your top three, with reasons</span></div></div></div>
+  ${ov("how","How we pick",quick+how)}${ov("limits","Limits",limits)}</section>`;
 }
 async function share(){
-  const url=location.href.split("#")[0],data={title:"Lineup: find streamers who fit your brand",text:"Answer six short steps and get a list of streamers who fit your brand.",url};
+  const url=location.href.split("#")[0],data={title:"Lineup: find streamers who fit your brand",text:"Answer five short steps and see your top three streamer matches.",url};
   const say=m=>document.querySelectorAll(".sharemsg").forEach(e=>e.textContent=m);
   try{if(navigator.share){await navigator.share(data);return}}catch(e){if(e&&e.name==="AbortError")return}
   try{await navigator.clipboard.writeText(url);say("Link copied.")}catch(e){say("Copy this link: "+url)}
 }
 function render(){
-  const app=$("app");$("reset").hidden=S.step===0;
-  if(location.hash==="#decode"){$("reset").hidden=true;app.innerHTML=`<section class="q"><h2>Read a response code</h2><p class="hint">Paste the email message from a company, or just the code, to see their answers.</p><div class="field"><label class="lab" for="dcode">Response code</label><textarea id="dcode" class="codebox" rows="6"></textarea></div><div class="nav"><button class="btn" data-act="decode">Show answers</button><button class="ghost" data-act="exit">Back to the questionnaire</button></div><div id="dout"></div></section>`;return}
+  const app=$("app");$("reset").hidden=S.step===0;if(document.body)document.body.classList.toggle("is-land",S.step===0);
   const n=STEPS.length;
   if(S.step===0){app.innerHTML=landing();return}
   if(S.step>n){
-    const em=esc(S.v.email.trim()),co=esc(S.v.company.trim()),code=enc(S.v),msg=emailText(),mail=TEAM_EMAIL?"mailto:"+TEAM_EMAIL+"?subject="+encodeURIComponent("Lineup response code")+"&body="+encodeURIComponent(msg):"";
-    app.innerHTML=`<section class="thanks"><h2>Thanks for replying${co?", "+co:""}.</h2>
-    <p class="lead">One last step: email us the message below. It starts with your response code, which saves your answers, and we use it to find streamers who are compatible with your company and campaign.</p>
-    <p class="sub">Your answers are not sent until you email us the message. After that, we will reply to <b>${em}</b> with your list.</p>
-    <div class="panel"><h3>Your response code</h3><div class="bigcode">${code}</div><p class="sub" style="margin-top:0">The code saves your choices. Your company details and written notes are in the message below.</p><textarea id="code" class="codebox" readonly rows="6" aria-label="Your email message">${esc(msg)}</textarea><div class="nav" style="margin-top:0"><button class="btn" data-act="copycode">Copy email message</button>${mail?`<a class="btn alt" href="${esc(mail)}" target="_blank" rel="noopener">Open email</a>`:""}<span class="toast" id="toast2" role="status"></span></div><ol><li>Copy the email message.</li><li>Email it to ${TEAM_EMAIL?`<b>${esc(TEAM_EMAIL)}</b>`:"the team that shared this page with you"}.</li><li>We compare your answers with streamers and email you the compatible ones.</li></ol></div>
+    const co=esc((S.v.company||"").trim()),res=recommend(S.v);
+    app.innerHTML=`<section class="thanks"><h2>Your top 3 streamers</h2>
+    <p class="lead">Thanks for replying${co?", "+co:""}. These are your best matches from our streamer pool, ranked by how well each fits your answers.</p>
+    ${matchesHTML(res)}
     <details><summary>Review your answers</summary><dl>${answers().map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl></details>
-    <div class="nav"><button class="btn alt" data-act="copy">Copy my answers</button><span class="toast" id="toast" role="status"></span></div></section>`;return;
+    <div class="nav"><button class="btn" data-act="copy">Copy shortlist</button><button class="btn alt" data-act="edit">Change answers</button><span class="toast" id="toast" role="status"></span></div></section>`;return;
   }
   const st=STEPS[S.step-1];
   app.innerHTML=`<section class="q"><div class="bar">${STEPS.map((_,i)=>`<span class="${i<S.step?"on":""}"></span>`).join("")}</div>
@@ -277,9 +549,9 @@ function render(){
   <h2>${esc(st.t)}</h2><p class="hint">${esc(st.h)}</p>
   ${S.err.length?`<div class="err" role="alert">Fix these to continue:<ul>${S.err.map(e=>`<li>${esc(e.m)}</li>`).join("")}</ul></div>`:""}
   ${st.f.map(fieldHTML).join("")}
-  <div class="nav"><button class="ghost" data-act="back">Back</button><button class="btn" data-act="next">${S.step===n?"Send my answers":"Continue"}</button></div></section>`;
+  <div class="nav"><button class="ghost" data-act="back">Back</button><button class="btn" data-act="next">${S.step===n?"See my matches":"Continue"}</button></div></section>`;
 }
-function go(n){S.step=n;S.err=[];render();window.scrollTo({top:0})}
+function go(n){document.body.style.overflow="";S.step=n;S.err=[];render();window.scrollTo({top:0})}
 
 $("app").addEventListener("click",e=>{
   const c=e.target.closest(".chip");
@@ -299,13 +571,13 @@ $("app").addEventListener("click",e=>{
     go(S.step+1);
   }
   else if(act==="share"){share()}
-  else if(act==="copycode"){const t=$("toast2"),c=$("code");c.focus();c.select();try{navigator.clipboard.writeText(c.value).then(()=>t.textContent="Code copied.",()=>t.textContent="Code selected. Press Ctrl+C or Cmd+C to copy it.")}catch(x){t.textContent="Code selected. Press Ctrl+C or Cmd+C to copy it."}}
-  else if(act==="decode"){const o=decodeMsg($("dcode").value);let rows=null;try{rows=o?answersFrom(o):null}catch(x){}$("dout").innerHTML=rows&&rows.length?`<div class="panel"><h3>Answers</h3><dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl></div>`:`<div class="err" role="alert">That code could not be read. Check the code for typos. It looks like 8F34D-K2M9Q-7XT4A-HB6.</div>`}
-  else if(act==="exit"){location.hash=""}
+  else if(act==="panel"){const o=$("ov-"+b.dataset.p);if(o){o.hidden=false;const x=o.querySelector(".ovx");if(x)x.focus();document.body.style.overflow="hidden"}}
+  else if(act==="close"){document.querySelectorAll(".ov").forEach(o=>o.hidden=true);document.body.style.overflow=""}
   else if(act==="copy"){
-    const txt="Lineup sponsorship answers\n"+answers().map(r=>r[0]+": "+r[1]).join("\n"),t=$("toast");
-    try{navigator.clipboard.writeText(txt).then(()=>t.textContent="Copied.",()=>t.textContent="Copy failed. Select the text under Review your answers instead.")}catch(x){t.textContent="Copy failed. Select the text under Review your answers instead."}
+    const txt="Lineup shortlist for "+(S.v.company.trim()||"our brand")+"\n"+recommend(S.v).map((x,i)=>(i+1)+". "+x.s.name+" ("+x.s.plat.join(", ")+"): "+x.r.total+"/100, "+x.r.level).join("\n"),t=$("toast");
+    try{navigator.clipboard.writeText(txt).then(()=>t.textContent="Copied.",()=>t.textContent="Copy failed. Select the text and copy it instead.")}catch(x){t.textContent="Copy failed. Select the text and copy it instead."}
   }
+  else if(act==="edit")go(1);
 });
 $("app").addEventListener("input",e=>{
   const t=e.target,k=t.dataset.k;if(!k||t.classList.contains("chip"))return;
@@ -318,11 +590,12 @@ $("app").addEventListener("input",e=>{
     else{const f=STEPS.flatMap(s=>s.f).find(x=>x.k===k);$("o_"+k).textContent=f.txt(S.v[k])}
   }else S.v[k]=t.value;
 });
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.querySelectorAll(".ov").forEach(o=>o.hidden=true);document.body.style.overflow=""}});
+$("app").addEventListener("click",e=>{if(e.target.classList&&e.target.classList.contains("ov")){e.target.hidden=true;document.body.style.overflow=""}});
 $("reset").addEventListener("click",()=>{
   Object.keys(S.v).forEach(k=>{S.v[k]=Array.isArray(S.v[k])?[]:typeof S.v[k]==="string"?"":S.v[k]});
   Object.assign(S.v,{ageMin:18,ageMax:34,budget:3,size:0,consent:false});go(0);
 });
-window.addEventListener("hashchange",render);
 render();
 </script>
 </body>
