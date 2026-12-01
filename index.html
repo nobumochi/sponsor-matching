@@ -135,7 +135,8 @@ a.btn{display:inline-block;text-decoration:none}
 .rt{width:100%;border-collapse:collapse;font-size:14px}
 .rt th{text-align:left;color:var(--muted);font-weight:500;padding:4px 8px 4px 0}
 .rt td{padding:6px 8px 6px 0;border-top:1px solid var(--soft);vertical-align:top}
-.rt td:nth-child(2){font-weight:700;white-space:nowrap}
+.rt td:nth-child(2):not(:last-child){font-weight:700;white-space:nowrap}
+.rt td:last-child{white-space:normal;overflow-wrap:anywhere}
 .steph{font:700 13px ui-monospace,Menlo,monospace;color:var(--muted);margin:30px 0 4px}
 body.is-land .top{display:none}
 body.is-land .wrap{max-width:1240px;padding:16px 16px 40px}
@@ -235,6 +236,11 @@ input[type=range]{accent-color:var(--ink)}
 .ov{background:rgba(0,0,0,.7)}
 .ovx{border:2px solid var(--line);background:var(--surface)}
 .qk b{color:var(--accent)}
+
+.hl h1{line-height:1.1;max-width:9.5ch}
+.grad{display:inline-block;line-height:1;padding:.04em .1em;margin-top:.06em}
+.ovx{display:block;float:none;margin:0 0 22px auto;position:sticky;top:0}
+.ovp{overflow-x:hidden}
 </style>
 </head>
 <body>
